@@ -2,276 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Dashboard &mdash; Mercy College of Nursing</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/auth.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My application | Mercy College of Nursing</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17247f">
+<link rel="icon" type="image/png" href="img/site/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/portal.css?v=1">
 </head>
-<body class="dash-body">
-
-<div class="dash-layout">
-
-  <div class="dash-mobile-bar">
-    <button class="dash-menu-toggle" id="sidebarToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-    <a href="index.html" class="brand">
-      <span class="brand-mark">
-        <img src="img/LOGO.jpeg" alt="Mercy College of Nursing logo" width="28" height="28" style="border-radius:5px;object-fit:contain;">
-      </span>
-      <span class="brand-text">
-        <strong>Mercy College</strong>
-        <small>Student Portal</small>
-      </span>
-    </a>
-  </div>
-
-  <div class="dash-sidebar-backdrop" id="sidebarBackdrop"></div>
-
-  <aside class="dash-sidebar" id="dashSidebar">
-    <a href="index.html" class="brand">
-      <span class="brand-mark">
-        <img src="img/LOGO.jpeg" alt="Mercy College of Nursing logo" width="32" height="32" style="border-radius:5px;object-fit:contain;">
-      </span>
-      <span class="brand-text">
-        <strong>Mercy College</strong>
-        <small>Student Portal</small>
-      </span>
-    </a>
-
-    <nav class="dash-nav">
-      <button class="dash-nav-link active" data-view="overview"><span class="nav-icon">📊</span> Overview</button>
-      <button class="dash-nav-link" data-view="application"><span class="nav-icon">📝</span> My Application</button>
-      <button class="dash-nav-link" data-view="account"><span class="nav-icon">👤</span> Account</button>
-    </nav>
-
-    <div class="dash-sidebar-footer">
-      <div class="dash-user-mini">
-        <strong id="userName">Student</strong>
-        <span id="userEmailMini"></span>
-      </div>
-      <button class="btn btn-tiny btn-ghost-dark btn-block" id="logoutBtn" style="background:#fff;">Log Out</button>
+<body class="portal">
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="shell">
+  <header class="side" id="side">
+    <div class="side-top">
+      <a class="brand" href="index.html"><img src="img/site/logo.webp" alt="" width="44" height="44"><span>Mercy College<small>Student portal</small></span></a>
+      <button type="button" class="btn btn-icon side-toggle" id="sideToggle" aria-expanded="false" aria-controls="sideNav" aria-label="Menu"></button>
     </div>
-  </aside>
-
-  <main class="dash-content">
-    <div class="container">
-
-      <!-- ===================== Overview ===================== -->
-      <div class="dash-view active" id="view-overview">
-        <div id="allocationBanner"></div>
-        <div class="dash-card">
-          <h2>Application Status</h2>
-          <p class="dash-card-lead">Track where your application is in the admission process.</p>
-          <div class="status-stepper" id="statusStepper"></div>
-        </div>
-      </div>
-
-      <!-- ===================== Application ===================== -->
-      <div class="dash-view" id="view-application">
-        <div id="applicationArea"></div>
-      </div>
-
-      <!-- ===================== Account ===================== -->
-      <div class="dash-view" id="view-account">
-        <div class="dash-card">
-          <h2>Account Details</h2>
-          <p class="dash-card-lead">Your account information used across your application.</p>
-          <div class="summary-grid">
-            <div class="summary-item"><span>Full Name</span><strong id="acc-name"></strong></div>
-            <div class="summary-item"><span>CNIC / B-Form</span><strong id="acc-cnic"></strong></div>
-            <div class="summary-item"><span>Phone</span><strong id="acc-phone"></strong></div>
-            <div class="summary-item"><span>Email</span><strong id="acc-email"></strong></div>
-          </div>
-          <p class="cta-form-note" style="text-align:left; margin-top:24px;">Need to update these details? Message us on <a href="https://wa.me/923429671520" target="_blank" rel="noopener">WhatsApp</a>.</p>
-        </div>
-      </div>
-
+    <div class="side-body" id="sideNav">
+      <nav aria-label="Student portal"><a href="#overview" data-view="overview"><span data-icon="home"></span>Overview<b data-count="overview" hidden></b></a><a href="#application" data-view="application"><span data-icon="file"></span>My application<b data-count="application" hidden></b></a><a href="#account" data-view="account"><span data-icon="user"></span>Account<b data-count="account" hidden></b></a></nav>
+      <div class="side-foot"><p id="whoami"></p><button type="button" id="signOut"><span data-icon="logout"></span>Sign out</button></div>
     </div>
-  </main>
-
+  </header>
+  <main class="content" id="content" tabindex="-1"></main>
 </div>
-
-<!-- ===================== Application Form Template ===================== -->
-<template id="applicationFormTemplate">
-  <div class="dash-card">
-    <h2>Admission Application</h2>
-    <p class="dash-card-lead">Fill in your details and upload the required documents. Signed in as <strong class="applicant-email"></strong>.</p>
-
-    <p class="auth-error" id="appFormError"></p>
-
-    <form id="applicationForm">
-      <div class="profile-upload">
-        <label class="profile-upload-avatar" for="profilePictureInput" id="profileAvatarPreview">
-          <span class="profile-upload-placeholder">📷</span>
-        </label>
-        <div class="profile-upload-info">
-          <span class="profile-upload-title">Profile Picture</span>
-          <p class="profile-upload-hint">Upload a recent passport-size photo (JPG or PNG).</p>
-          <label class="btn btn-tiny btn-ghost-dark profile-upload-btn" for="profilePictureInput">Choose Photo</label>
-          <input type="file" id="profilePictureInput" name="profilePicture" accept="image/*" hidden>
-        </div>
-      </div>
-
-      <div class="form-grid">
-        <label>
-          Father's / Guardian's Name
-          <input type="text" name="father" placeholder="Father's full name" required>
-        </label>
-        <div class="field-block">
-          <span class="field-label">Date of Birth</span>
-          <div class="date-picker" data-datepicker>
-            <button type="button" class="date-picker-trigger">
-              <span class="date-picker-value">Select date of birth</span>
-              <span class="date-picker-icon">📅</span>
-            </button>
-            <input type="hidden" name="dob">
-            <div class="date-picker-panel" hidden>
-              <div class="date-picker-header">
-                <button type="button" class="dp-nav dp-prev" aria-label="Previous month">&lsaquo;</button>
-                <select class="dp-month"></select>
-                <select class="dp-year"></select>
-                <button type="button" class="dp-nav dp-next" aria-label="Next month">&rsaquo;</button>
-              </div>
-              <div class="date-picker-weekdays">
-                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-              </div>
-              <div class="date-picker-days"></div>
-            </div>
-          </div>
-        </div>
-        <label>
-          Gender
-          <select name="gender" required>
-            <option value="" disabled selected>Select gender</option>
-            <option>Male</option>
-            <option>Female</option>
-          </select>
-        </label>
-        <label>
-          Previous Qualification
-          <select name="qualification" required>
-            <option value="" disabled selected>Select qualification</option>
-            <option>Matric (Science)</option>
-            <option>FSc Pre-Medical</option>
-            <option>FSc Pre-Engineering</option>
-            <option>ICS / ICOM</option>
-            <option>FA</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>
-          Program of Interest
-          <select name="program" required>
-            <option value="" disabled selected>Select a program</option>
-            <option value="BSN">BSN &mdash; Generic Nursing</option>
-            <option value="LHV">LHV &mdash; Lady Health Visitor</option>
-          </select>
-        </label>
-        <label>
-          Matric Marks / Percentage
-          <input type="text" name="marksMatric" placeholder="e.g. 78" required>
-        </label>
-        <label>
-          F.Sc Marks / Percentage <span class="optional">(if applicable)</span>
-          <input type="text" name="marksFsc" placeholder="e.g. 82">
-        </label>
-        <label class="span-2">
-          Complete Address
-          <textarea name="address" rows="2" placeholder="House #, Street, Village/Town, Tehsil, District" required></textarea>
-        </label>
-      </div>
-
-      <h3 style="margin:26px 0 4px; font-size:1.1rem;">Documents</h3>
-      <p style="font-size:0.85rem; color:var(--text-muted,#6b7280); margin:0 0 16px;">All document fields are optional — you can submit your application now and add missing documents later.</p>
-      <div class="upload-grid">
-        <div class="upload-field">
-          <label>CNIC / Form-B Number <span class="optional">(optional)</span>
-            <input type="text" name="cnicNumber" placeholder="e.g. 35202-1234567-1">
-          </label>
-          <label>CNIC / Form-B — Front Photo <span class="optional">(optional)</span>
-            <input type="file" name="cnicFront" accept="image/*,.pdf">
-          </label>
-          <div class="upload-preview" data-preview-for="cnicFront"></div>
-          <label>CNIC / Form-B — Back Photo <span class="optional">(optional)</span>
-            <input type="file" name="cnicBack" accept="image/*,.pdf">
-          </label>
-          <div class="upload-preview" data-preview-for="cnicBack"></div>
-        </div>
-        <div class="upload-field">
-          <label>Domicile Certificate <span class="optional">(optional)</span>
-            <input type="file" name="domicile" accept="image/*,.pdf">
-          </label>
-          <div class="upload-preview" data-preview-for="domicile"></div>
-        </div>
-        <div class="upload-field">
-          <label>Matric DMC + Certificate <span class="optional">(optional)</span>
-            <input type="file" name="matricDocs" accept="image/*,.pdf" multiple>
-          </label>
-          <div class="upload-preview" data-preview-for="matricDocs"></div>
-        </div>
-        <div class="upload-field">
-          <label>F.Sc DMC + Certificate <span class="optional">(if applicable)</span>
-            <input type="file" name="fscDocs" accept="image/*,.pdf" multiple>
-          </label>
-          <div class="upload-preview" data-preview-for="fscDocs"></div>
-        </div>
-        <div class="upload-field span-2">
-          <label>KMU CAT Result <span class="optional">(optional)</span>
-            <input type="file" name="kmuCat" accept="image/*,.pdf">
-          </label>
-          <div class="upload-preview" data-preview-for="kmuCat"></div>
-        </div>
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-block" id="appSubmitBtn" style="margin-top:10px;">Submit Application</button>
-      <p class="cta-form-note">Your details are saved to your account. You can also message us directly on <a href="https://wa.me/923429671520" target="_blank" rel="noopener">WhatsApp</a>.</p>
-    </form>
-  </div>
-</template>
-
-<!-- ===================== Read-only Summary Template ===================== -->
-<template id="applicationSummaryTemplate">
-  <div class="dash-card">
-    <div class="summary-header">
-      <img class="s-profile-pic" alt="Profile photo">
-      <div class="summary-header-text">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-          <h2 style="margin-bottom:0;">My Application</h2>
-          <span class="status-badge"></span>
-        </div>
-        <p class="dash-card-lead" style="margin-bottom:0;">Submitted on <span class="submitted-date"></span>. Contact the admissions office if any detail needs correction.</p>
-      </div>
-    </div>
-
-    <div class="summary-grid" style="margin-top:26px;">
-      <div class="summary-item"><span>Full Name</span><strong class="s-name"></strong></div>
-      <div class="summary-item"><span>Father's / Guardian's Name</span><strong class="s-father"></strong></div>
-      <div class="summary-item"><span>CNIC / B-Form</span><strong class="s-cnic"></strong></div>
-      <div class="summary-item"><span>CNIC / Form-B Number</span><strong class="s-cnicNumber"></strong></div>
-      <div class="summary-item"><span>Date of Birth</span><strong class="s-dob"></strong></div>
-      <div class="summary-item"><span>Gender</span><strong class="s-gender"></strong></div>
-      <div class="summary-item"><span>Phone</span><strong class="s-phone"></strong></div>
-      <div class="summary-item"><span>Email</span><strong class="s-email"></strong></div>
-      <div class="summary-item"><span>Program of Interest</span><strong class="s-program"></strong></div>
-      <div class="summary-item"><span>Previous Qualification</span><strong class="s-qualification"></strong></div>
-      <div class="summary-item"><span>Matric Marks</span><strong class="s-marksMatric"></strong></div>
-      <div class="summary-item"><span>F.Sc Marks</span><strong class="s-marksFsc"></strong></div>
-      <div class="summary-item span-2"><span>Address</span><strong class="s-address"></strong></div>
-    </div>
-
-    <h3 style="margin:26px 0 12px; font-size:1.05rem;">Uploaded Documents</h3>
-    <div class="upload-preview" id="summaryDocs"></div>
-  </div>
-</template>
-
-<script src="js/config.js"></script>
-<script src="js/store.js"></script>
-<script src="js/datepicker.js"></script>
-<script src="js/dashboard.js"></script>
+<script src="js/config.js?v=1"></script>
+<script src="js/posts.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+<script src="js/store.js?v=1"></script>
+<script src="js/demo.js?v=1"></script>
+<script src="js/shell.js?v=1"></script>
+<script src="js/portal.js?v=1"></script>
 </body>
 </html>

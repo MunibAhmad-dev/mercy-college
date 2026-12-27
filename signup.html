@@ -2,84 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Account &mdash; Mercy College of Nursing</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/auth.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account | Mercy College of Nursing</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17247f">
+<link rel="icon" type="image/png" href="img/site/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/portal.css?v=1">
 </head>
-<body class="auth-body">
-
-<div class="auth-split">
-  <div class="auth-side">
-    <a href="index.html" class="brand">
-      <span class="brand-mark">
-        <img src="img/LOGO.jpeg" alt="Mercy College of Nursing logo" width="34" height="34" style="border-radius:6px;object-fit:contain;">
-      </span>
-      <span class="brand-text">
-        <strong>Mercy College</strong>
-        <small>of Nursing &mdash; Suddo, Timergara</small>
-      </span>
-    </a>
-
-    <div class="auth-side-content">
-      <h2>Start your nursing career with us</h2>
-      <ul class="auth-side-points">
-        <li>✔ Simple online application</li>
-        <li>✔ Upload documents securely</li>
-        <li>✔ Track your merit status in real time</li>
-      </ul>
-    </div>
-
-    <a href="index.html" class="auth-side-back">&larr; Back to website</a>
-  </div>
-
-  <div class="auth-form-side">
-    <div class="auth-card">
-      <h1>Create Your Account</h1>
-      <p class="auth-lead">Sign up to start your admission application, upload documents and track your status.</p>
-
-      <p class="auth-error" id="authError"></p>
-
-      <form id="signupForm">
-        <label>
-          Full Name
-          <input type="text" name="name" placeholder="Your full name" required>
-        </label>
-        <label>
-          CNIC / B-Form Number
-          <input type="text" name="cnic" placeholder="XXXXX-XXXXXXX-X" required>
-        </label>
-        <label>
-          Phone Number
-          <input type="tel" name="phone" placeholder="03XX-XXXXXXX" required>
-        </label>
-        <label>
-          Email Address
-          <input type="email" name="email" placeholder="you@example.com" required>
-        </label>
-        <label>
-          Password
-          <input type="password" name="password" placeholder="Create a password" minlength="6" required>
-        </label>
-        <label>
-          Confirm Password
-          <input type="password" name="confirmPassword" placeholder="Re-enter your password" minlength="6" required>
-        </label>
-
-        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+<body class="auth-page">
+<div class="auth">
+  <main class="auth-main">
+    <a class="brand" href="index.html"><img src="img/site/logo.webp" alt="" width="48" height="48"><span>Mercy College of Nursing<small>Suddo, Timergara</small></span></a>
+    <div class="auth-box">
+      <h1>Create your account</h1>
+      <p>One account for each applicant. You fill in the admission form next.</p>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <form id="signupForm" class="stack">
+        <label class="field"><span>Full name</span><input name="name" autocomplete="name" required><small>As written on your Matric certificate</small></label>
+        <label class="field"><span>CNIC or B-Form number</span><input name="cnic" inputmode="numeric" data-cnic placeholder="15302-1234567-1" required></label>
+        <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="0342-1234567" required></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required><small>You sign in with this email</small></label>
+        <div class="field"><label class="field-label" for="password">Password</label>
+          <span class="with-reveal"><input id="password" name="password" type="password" autocomplete="new-password" required minlength="6"><button type="button" data-reveal="password" aria-label="Show password">Show</button></span><small>At least 6 characters</small></div>
+        <button class="btn btn-main btn-wide">Create account</button>
       </form>
-
-      <p class="auth-switch">Already have an account? <a href="signin.html">Sign In</a></p>
+      <p>Already have an account? <a href="signin.html">Sign in</a></p>
     </div>
-  </div>
+    <p class="auth-back"><a href="index.html">Back to the website</a></p>
+  </main>
+  <aside class="auth-side"><img src="img/site/anatomy-lab.webp" alt="Students with anatomy models"><p>Learn with real models, in small groups, close to home.</p></aside>
 </div>
-
-<script src="js/config.js"></script>
-<script src="js/store.js"></script>
-<script src="js/signup.js"></script>
+<script src="js/config.js?v=1"></script>
+<script src="js/posts.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+<script src="js/store.js?v=1"></script>
+<script src="js/demo.js?v=1"></script>
+<script src="js/auth.js?v=1"></script>
 </body>
 </html>

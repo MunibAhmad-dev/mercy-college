@@ -2,68 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Sign In &mdash; Mercy College of Nursing</title>
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/auth.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff sign in | Mercy College of Nursing</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17247f">
+<link rel="icon" type="image/png" href="../img/site/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="../css/base.css?v=1">
+<link rel="stylesheet" href="../css/portal.css?v=1">
 </head>
-<body class="auth-body">
-
-<div class="auth-split">
-  <div class="auth-side">
-    <a href="../index.html" class="brand">
-      <span class="brand-mark">
-        <img src="../img/LOGO.jpeg" alt="Mercy College of Nursing logo" width="34" height="34" style="border-radius:6px;object-fit:contain;">
-      </span>
-      <span class="brand-text">
-        <strong>Mercy College</strong>
-        <small>Admin Panel</small>
-      </span>
-    </a>
-
-    <div class="auth-side-content">
-      <h2>Review applications &amp; run merit lists</h2>
-      <ul class="auth-side-points">
-        <li>✔ Verify student documents</li>
-        <li>✔ Track every application in one place</li>
-        <li>✔ Run merit lists &amp; allocate seats</li>
-      </ul>
-    </div>
-
-    <a href="../index.html" class="auth-side-back">&larr; Back to website</a>
-  </div>
-
-  <div class="auth-form-side">
-    <div class="auth-card">
-      <h1>Admin Sign In</h1>
-      <p class="auth-lead">Restricted to Mercy College admissions staff.</p>
-
-      <p class="auth-error" id="authError"></p>
-
-      <form id="adminLoginForm">
-        <label>
-          Email
-          <input type="email" name="email" placeholder="admin@mercy.edu.pk" required autocomplete="email">
-        </label>
-        <label>
-          Password
-          <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
-        </label>
-
-        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+<body class="auth-page">
+<div class="auth">
+  <main class="auth-main">
+    <a class="brand" href="../index.html"><img src="../img/site/logo.webp" alt="" width="48" height="48"><span>Mercy College of Nursing<small>Suddo, Timergara</small></span></a>
+    <div class="auth-box">
+      <h1>Staff sign in</h1>
+      <p>For the Mercy College admissions office.</p>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <form id="adminLoginForm" class="stack">
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <div class="field"><label class="field-label" for="password">Password</label>
+          <span class="with-reveal"><input id="password" name="password" type="password" autocomplete="current-password" required ><button type="button" data-reveal="password" aria-label="Show password">Show</button></span></div>
+        <button class="btn btn-main btn-wide">Sign in</button>
       </form>
-
-      <p class="auth-switch">Use the admin account credentials issued for Mercy College.</p>
+      <p id="demoOffer" hidden><a href="dashboard.html?demo=1" id="openDemo">Open the demo with sample data</a></p>
+      <p>Applying to the college? <a href="../signin.html">Student sign in</a></p>
     </div>
-  </div>
+    <p class="auth-back"><a href="../index.html">Back to the website</a></p>
+  </main>
+  <aside class="auth-side"><img src="../img/site/campus.webp" alt="The college from above"><p>Applications, merit lists and college news in one place.</p></aside>
 </div>
-
-<script src="../js/config.js"></script>
-<script src="../js/store.js"></script>
-<script src="../js/admin-login.js"></script>
+<script src="../js/config.js?v=1"></script>
+<script src="../js/posts.js?v=1"></script>
+<script src="../js/ui.js?v=1"></script>
+<script src="../js/store.js?v=1"></script>
+<script src="../js/demo.js?v=1"></script>
+<script src="../js/auth.js?v=1"></script>
 </body>
 </html>

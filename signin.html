@@ -2,69 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign In &mdash; Mercy College of Nursing</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/auth.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Mercy College of Nursing</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17247f">
+<link rel="icon" type="image/png" href="img/site/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/portal.css?v=1">
 </head>
-<body class="auth-body">
-
-<div class="auth-split">
-  <div class="auth-side">
-    <a href="index.html" class="brand">
-      <span class="brand-mark">
-        <img src="img/LOGO.jpeg" alt="Mercy College of Nursing logo" width="34" height="34" style="border-radius:6px;object-fit:contain;">
-      </span>
-      <span class="brand-text">
-        <strong>Mercy College</strong>
-        <small>of Nursing &mdash; Suddo, Timergara</small>
-      </span>
-    </a>
-
-    <div class="auth-side-content">
-      <h2>Welcome back to your admission journey</h2>
-      <ul class="auth-side-points">
-        <li>✔ Continue your saved application</li>
-        <li>✔ Check your verification status</li>
-        <li>✔ See your merit result the moment it's declared</li>
-      </ul>
-    </div>
-
-    <a href="index.html" class="auth-side-back">&larr; Back to website</a>
-  </div>
-
-  <div class="auth-form-side">
-    <div class="auth-card">
-      <h1>Welcome Back</h1>
-      <p class="auth-lead">Sign in to continue your admission application.</p>
-
-      <p class="auth-error" id="authError"></p>
-
-      <form id="signinForm">
-        <label>
-          Email Address
-          <input type="email" name="email" placeholder="you@example.com" required>
-        </label>
-        <label>
-          Password
-          <input type="password" name="password" placeholder="Your password" required>
-        </label>
-
-        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+<body class="auth-page">
+<div class="auth">
+  <main class="auth-main">
+    <a class="brand" href="index.html"><img src="img/site/logo.webp" alt="" width="48" height="48"><span>Mercy College of Nursing<small>Suddo, Timergara</small></span></a>
+    <div class="auth-box">
+      <h1>Sign in to your application</h1>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <form id="signinForm" class="stack">
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <div class="field"><label class="field-label" for="password">Password</label>
+          <span class="with-reveal"><input id="password" name="password" type="password" autocomplete="current-password" required ><button type="button" data-reveal="password" aria-label="Show password">Show</button></span></div>
+        <button class="btn btn-main btn-wide">Sign in</button>
       </form>
-
-      <p class="auth-switch">Don&rsquo;t have an account? <a href="signup.html">Sign Up</a></p>
-      <p class="auth-switch">Administrator? <a href="admin/login.html">Admin Sign In</a></p>
+      <p>New here? <a href="signup.html">Create an account</a></p>
+      <p>Forgot your password? <a href="https://wa.me/923429671520?text=Assalam%20o%20alaikum.%20I%20forgot%20my%20admission%20portal%20password." target="_blank" rel="noopener">Ask the office on WhatsApp</a> and they will set a new one.</p>
     </div>
-  </div>
+    <p class="auth-back"><a href="index.html">Back to the website</a></p>
+  </main>
+  <aside class="auth-side"><img src="img/site/library.webp" alt="Students reading in the college library"><p>See where your application stands, or add a document you left out.</p></aside>
 </div>
-
-<script src="js/config.js"></script>
-<script src="js/store.js"></script>
-<script src="js/signin.js"></script>
+<script src="js/config.js?v=1"></script>
+<script src="js/posts.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+<script src="js/store.js?v=1"></script>
+<script src="js/demo.js?v=1"></script>
+<script src="js/auth.js?v=1"></script>
 </body>
 </html>
